@@ -15,12 +15,36 @@ main {
     padding-left: 5px;
 }
 
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-right: 6px;
+}
+
 .controles button {
     background: none;
     border: none;
     color: white;
     cursor: pointer;
     font-size: 16px;
+    padding: 2px 4px;
+    opacity: .35;
+    transform: scale(1);
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.controles button.grande {
+    transform: scale(1.7);
+    opacity: 1;
+}
+
+.controles button.grande:hover {
+    transform: scale(1.95);
+}
+
+.controles button:disabled {
+    cursor: default;
 }
 
 .lista-lancamentos {
@@ -28,6 +52,12 @@ main {
     gap: 16px;
     overflow-x: auto;
     padding-bottom: 28px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.lista-lancamentos::-webkit-scrollbar {
+    display: none;
 }
 
 .filme {
@@ -96,6 +126,26 @@ hr {
     color: white;
     font-weight: 700;
     cursor: pointer;
+}
+
+.limpar {
+    background: none;
+    border: 1px solid #aaa;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0 10px;
+}
+
+.limpar:hover {
+    background: #444;
+}
+
+.sem-resultados {
+    text-align: center;
+    margin: 40px 0;
+    color: #aaa;
 }
 
 .filtros option {

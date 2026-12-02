@@ -30,42 +30,12 @@
                 <h2>Latest Releases</h2>
 
                 <div class="controles">
-                    <button>&#9664;</button>
-                    <button>&#9654;</button>
+                    <button id="seta-esquerda" type="button" aria-label="Previous">&#9664;</button>
+                    <button id="seta-direita" type="button" aria-label="Next">&#9654;</button>
                 </div>
             </div>
 
-            <div class="lista-lancamentos">
-                <div class="filme">
-                    <img src="../img/poster-1.webp" alt="The Shawshank Redemption">
-                    <h3>The Shawshank Redemption</h3>
-                    <small>1994</small>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-2.jpeg" alt="The Godfather">
-                    <h3>The Godfather</h3>
-                    <small>1972</small>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-3.jpeg" alt="The Dark Knight">
-                    <h3>The Dark Knight</h3>
-                    <small>2008</small>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-4.jpeg" alt="The Godfather Part II">
-                    <h3>The Godfather Part II</h3>
-                    <small>1974</small>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-5.jpeg" alt="12 Angry Men">
-                    <h3>12 Angry Men</h3>
-                    <small>1957</small>
-                </div>
-            </div>
+            <div class="lista-lancamentos" id="lista-lancamentos"></div>
         </section>
 
         <hr>
@@ -77,62 +47,56 @@
                     <path d="M15 15l7 7" />
                 </svg>
 
-                <input type="text" placeholder="Search">
+                <input type="search" id="campo-busca" placeholder="Search" autocomplete="off">
             </div>
 
             <div class="filtros">
-                <select>
+                <select id="filtro-genero" aria-label="Gender">
                     <option value="">Gender</option>
                     <option value="acao">Ação</option>
                     <option value="aventura">Aventura</option>
                     <option value="comedia">Comédia</option>
                     <option value="drama">Drama</option>
                     <option value="romance">Romance</option>
-                    <option value="terror">Terror</option> 
-                    <option value="anime">Anime</option> 
+                    <option value="terror">Terror</option>
+                    <option value="anime">Anime</option>
                 </select>
 
-                <select>
-                    <option>Year</option>
+                <select id="filtro-ano" aria-label="Year">
+                    <option value="">Year</option>
+                    <option value="2010">2010s</option>
+                    <option value="2000">2000s</option>
+                    <option value="1990">1990s</option>
+                    <option value="1980">1980s</option>
+                    <option value="antes-1980">Before 1980</option>
                 </select>
 
-                <select>
-                    <option>Rating</option>
+                <select id="filtro-nota" aria-label="Rating">
+                    <option value="">Rating</option>
+                    <option value="4.7">★ 4.7+</option>
+                    <option value="4.5">★ 4.5+</option>
+                    <option value="4.3">★ 4.3+</option>
+                    <option value="4">★ 4.0+</option>
                 </select>
 
-                <select>
-                    <option>Others</option>
+                <select id="filtro-outros" aria-label="Others">
+                    <option value="">Others</option>
+                    <option value="recentes">Recently added</option>
+                    <option value="nota">Best rated</option>
+                    <option value="ano-novo">Newest year</option>
+                    <option value="ano-antigo">Oldest year</option>
+                    <option value="az">A – Z</option>
+                    <option value="za">Z – A</option>
                 </select>
+
+                <button id="limpar-filtros" class="limpar" type="button" hidden>Clear</button>
             </div>
 
-            <div class="galeria">
-                <div class="filme">
-                    <img src="../img/poster-1.webp" alt="The Shawshank Redemption">
-                    <h3>The Shawshank Redemption</h3>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-2.jpeg" alt="The Godfather">
-                    <h3>The Godfather</h3>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-3.jpeg" alt="The Dark Knight">
-                    <h3>The Dark Knight</h3>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-4.jpeg" alt="The Godfather Part II">
-                    <h3>The Godfather Part II</h3>
-                </div>
-
-                <div class="filme">
-                    <img src="../img/poster-5.jpeg" alt="12 Angry Men">
-                    <h3>12 Angry Men</h3>
-                </div>
-            </div>
+            <div class="galeria" id="galeria"></div>
+            <p class="sem-resultados" id="sem-resultados" hidden>No movies found.</p>
         </section>
     </main>
 
+    <script src="lancamento.js"></script>
 </body>
 </html>
