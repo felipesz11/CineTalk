@@ -50,9 +50,17 @@ a {
 }
 
 .busca {
-    width: 30px;
-    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     cursor: pointer
+}
+
+.busca svg {
+    width: 30px;
+    height: 30px
 }
 
 .hero {
@@ -142,9 +150,37 @@ a {
     color: #000
 }
 
+.boas-vindas {
+    text-align: center;
+    padding: 48px 4% 8px
+}
+
+.boas-vindas h2 {
+    font-size: 30px;
+    font-weight: 300;
+    color: #cfd8e0
+}
+
+.boas-vindas h2 span {
+    color: #fff;
+    border-bottom: 1px solid #fff
+}
+
+.boas-vindas p {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #8a96a3
+}
+
 .secao {
     margin: 32px 4% 16px;
-    font-size: 22px
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8a96a3;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #3a4550
 }
 
 .lista {
