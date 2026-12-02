@@ -300,3 +300,15 @@ body {
         height: 150px;
     }
 }
+.cartao-filme {
+    cursor: pointer;
+}
+
+.cartao-filme.favorito {
+    outline: 2px solid #ffbd00;
+}
+
+.cartao-filme.favorito .posicao::after {
+    content: " ★";
+    color: #ffbd00;
+}
