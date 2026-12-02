@@ -47,10 +47,21 @@ botaoEsquerda.addEventListener('click', () => trocarListas('esquerda'));
 // Girar as ft
 setInterval(trocarRecomendacoesAutomatico, 12000);
 
-// Redireciona apenas o card Top 5 para a página de ranking
-const cardTop5 = document.querySelector('.listas .top5');
-if (cardTop5) {
-    cardTop5.addEventListener('click', () => {
-        window.location.href = '../ranking/ranking.html';
-    });
-}
+// Os filtro pra redirecionar
+const rotasCards = {
+    top5: '../ranking/ranking.html',
+    romance: '../lancamento/lançamento.html?genero=romance',
+    aventura: '../lancamento/lançamento.html?genero=aventura',
+    acao: '../lancamento/lançamento.html?genero=acao',
+    terror: '../lancamento/laçcamento.html?genero=terror',
+    anime: '../lancamento/lançamento.html?genero=anime'
+};
+
+cardsListas.forEach(card => {
+    const classe = Object.keys(rotasCards).find(c => card.classList.contains(c));
+    if (classe) {
+        card.addEventListener('click', () => {
+            window.location.href = rotasCards[classe];
+        });
+    }
+});

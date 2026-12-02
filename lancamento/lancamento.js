@@ -161,3 +161,13 @@ if (lupa) {
 }
 
 renderCatalogo();
+
+const generoUrl = new URLSearchParams(window.location.search).get("genero");
+if (generoUrl && selGenero) {
+    const existeOpcao = Array.from(selGenero.options).some((opt) => opt.value === generoUrl);
+    if (existeOpcao) {
+        selGenero.value = generoUrl;
+    }
+}
+
+renderCatalogo();
