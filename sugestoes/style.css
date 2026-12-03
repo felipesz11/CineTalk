@@ -102,7 +102,7 @@ a {
 .listas > div {
     display: flex;
     flex-direction: column;
-    align-items: center; /* Centraliza a imagem e o texto dentro de cada coluna */
+    align-items: center; 
     padding: 0 20px;
 }
 
@@ -137,7 +137,7 @@ a {
 @keyframes deslizarDireita {
     from {
         opacity: 0;
-        transform: translateX(50px);
+        transform: translateX(10px);
     }
     to {
         opacity: 1;
@@ -145,11 +145,10 @@ a {
     }
 }
 
-/* Animação de deslize vindo da esquerda (quando clica na seta esquerda) */
 @keyframes deslizarEsquerda {
     from {
         opacity: 0;
-        transform: translateX(-50px);
+        transform: translateX(-10px);
     }
     to {
         opacity: 1;
@@ -165,7 +164,7 @@ a {
     animation: deslizarEsquerda 0.4s ease forwards;
 }
 
-/* Animaçao dde deslizar*/
+/* Animaçao de deslizar*/
 
 .recomendacao{
     display: grid;
@@ -191,12 +190,11 @@ a {
     margin-bottom: 20px;
 }
 
-.listas > div, .recomendacao img {
-    transition: transform 0.3s ease;
-}
 
 .listas > div:hover, .recomendacao img:hover {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
+    transition: transform 0.3s ease;
+
 }
 .recomendacao img:hover{
     outline: 4px solid #d4c85c ;

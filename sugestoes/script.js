@@ -1,13 +1,15 @@
+// Função dos botão
+
 const botaoEsquerda = document.querySelector('.botao1');
 const botaoDireita = document.querySelector('.botao2');
 
-// Seleciona apenas os cards de cima 
 const cardsListas = document.querySelectorAll('.listas > div');
 
-// Seleciona apenas os pôsteres de recomendações 
 const cardsRecomendacao = document.querySelectorAll('.recomendacao > div');
 
-// Função dos botão
+botaoDireita.addEventListener('click', () => trocarListas('direita'));
+botaoEsquerda.addEventListener('click', () => trocarListas('esquerda'));
+
 function trocarListas(direcao) {
     cardsListas.forEach(card => {
         card.classList.toggle('oculto');
@@ -16,36 +18,42 @@ function trocarListas(direcao) {
         if (!card.classList.contains('oculto')) {
             void card.offsetWidth;
             const classeAnimacao = direcao === 'direita' ? 'animar-direita' : 'animar-esquerda';
+
+            // if(direcao === 'direita') {
+            //     card.classList.add('animar-direita');
+            // } else {
+            //     card.classList.add('animar-esquerda');
+            // }
+            
             card.classList.add(classeAnimacao);
 
-            // Remove a classe de animação pro hover funcionar
             setTimeout(() => {
                 card.classList.remove(classeAnimacao);
-            }, 250);
+            }, 300);
         }
     });
 }
 
+// Linkagem dos cards
 
-// Função das recomendações de baixo
-function trocarRecomendacoesAutomatico() {
-    cardsRecomendacao.forEach(item => {
-        item.classList.toggle('oculto');
-        item.classList.remove('animar-direita');
+const rotasCards = {
+    top5: '../ranking/ranking.html',
+    romance: '../lancamento/lançamento.html?genero=romance',
+    aventura: '../lancamento/lançamento.html?genero=aventura',
+    acao: '../lancamento/lançamento.html?genero=acao',
+    terror: '../lancamento/lançamento.html?genero=terror',
+    anime: '../lancamento/lançamento.html?genero=anime'
+};
 
-        if (!item.classList.contains('oculto')) {
-            void item.offsetWidth;
-            item.classList.add('animar-direita');
-        }
-    });
-}
+cardsListas.forEach(card => {
+    const classe = Object.keys(rotasCards).find(c => card.classList.contains(c));
+    if (classe) {
+        card.addEventListener('click', () => {
+            window.location.href = rotasCards[classe];
+        });
+    }
+});
 
-// Trocar as lista
-botaoDireita.addEventListener('click', () => trocarListas('direita'));
-botaoEsquerda.addEventListener('click', () => trocarListas('esquerda'));
-
-// Girar as ft
-setInterval(trocarRecomendacoesAutomatico, 12000);
 
 // Filmes recomendados
 
@@ -76,22 +84,19 @@ Botaotgfather2.addEventListener('click', () => {
 }
 )
 
+function trocarRecomendacoesAutomatico() {
+    cardsRecomendacao.forEach(item => {
+        item.classList.toggle('oculto');
+        item.classList.remove('animar-direita');
 
-// Os filtro pra redirecionar
-const rotasCards = {
-    top5: '../ranking/ranking.html',
-    romance: '../lancamento/lançamento.html?genero=romance',
-    aventura: '../lancamento/lançamento.html?genero=aventura',
-    acao: '../lancamento/lançamento.html?genero=acao',
-    terror: '../lancamento/laçcamento.html?genero=terror',
-    anime: '../lancamento/lançamento.html?genero=anime'
-};
+        if (!item.classList.contains('oculto')) {
+            void item.offsetWidth;
+            item.classList.add('animar-direita');
+        }
+    });
+}
 
-cardsListas.forEach(card => {
-    const classe = Object.keys(rotasCards).find(c => card.classList.contains(c));
-    if (classe) {
-        card.addEventListener('click', () => {
-            window.location.href = rotasCards[classe];
-        });
-    }
-});
+setInterval(trocarRecomendacoesAutomatico, 12000);
+
+
+
