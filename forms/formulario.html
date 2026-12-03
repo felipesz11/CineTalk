@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CineTalk - Sua opinião</title>
+    <link rel="stylesheet" href="formulario.css">
+</head>
+
+<body>
+    <header class="nav">
+        <a class="logo" href="../home/index.html">CineTalk</a>
+        <nav>
+            <a href="../sugestoes/index.html">Lists</a>
+            <a href="../lancamento/lançamento.html">Films</a>
+            <a href="../ranking/ranking.html">Ranking</a>
+        </nav>
+        <a class="busca" href="../lancamento/lançamento.html" aria-label="Pesquisar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+        </a>
+    </header>
+
+    <main class="conteudo">
+        <h1>Sua opinião sobre o visual do CineTalk</h1>
+        <p class="intro">Leva menos de 2 minutos. Campos com * são obrigatórios.</p>
+
+        <form id="form">
+            <label for="nome">Nome (opcional)</label>
+            <input type="text" id="nome" name="nome" autocomplete="name">
+
+            <label for="email">E-mail (opcional)</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+
+            <fieldset>
+                <legend>Visual geral *</legend>
+                <p class="dica">De 1 (ruim) a 5 (ótimo), como você avalia o visual do site?</p>
+                <div class="opcoes">
+                    <label><input type="radio" name="visual" value="1" required> 1</label>
+                    <label><input type="radio" name="visual" value="2"> 2</label>
+                    <label><input type="radio" name="visual" value="3"> 3</label>
+                    <label><input type="radio" name="visual" value="4"> 4</label>
+                    <label><input type="radio" name="visual" value="5"> 5</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Acessibilidade</legend>
+
+                <label for="contraste">As cores e o contraste facilitam a leitura? *</label>
+                <select id="contraste" name="contraste" required>
+                    <option value="">Selecione</option>
+                    <option>Sim, leio sem esforço</option>
+                    <option>Mais ou menos</option>
+                    <option>Não, tenho dificuldade</option>
+                </select>
+
+                <label for="fonte">O tamanho das letras é adequado? *</label>
+                <select id="fonte" name="fonte" required>
+                    <option value="">Selecione</option>
+                    <option>Adequado</option>
+                    <option>Pequeno demais</option>
+                    <option>Grande demais</option>
+                </select>
+
+                <p class="dica">Consegui usar o site só com o teclado (Tab e Enter)?</p>
+                <div class="opcoes">
+                    <label><input type="radio" name="teclado" value="Sim"> Sim</label>
+                    <label><input type="radio" name="teclado" value="Não"> Não</label>
+                    <label><input type="radio" name="teclado" value="Não testei"> Não testei</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Affordance (ficou claro o que posso clicar?)</legend>
+
+                <p class="dica">Os pôsteres, botões e menus parecem clicáveis? *</p>
+                <div class="opcoes">
+                    <label><input type="radio" name="clicavel" value="Sim" required> Sim</label>
+                    <label><input type="radio" name="clicavel" value="Em parte"> Em parte</label>
+                    <label><input type="radio" name="clicavel" value="Não"> Não</label>
+                </div>
+
+                <p class="dica">O que deixou você em dúvida? (marque quantos quiser)</p>
+                <div class="opcoes coluna">
+                    <label><input type="checkbox" name="duvida" value="Seta da capa"> A seta da capa</label>
+                    <label><input type="checkbox" name="duvida" value="Pôsteres"> Os pôsteres dos filmes</label>
+                    <label><input type="checkbox" name="duvida" value="Menu"> O menu superior</label>
+                    <label><input type="checkbox" name="duvida" value="Lupa"> O ícone de pesquisa</label>
+                    <label><input type="checkbox" name="duvida" value="Nada"> Nada, tudo claro</label>
+                </div>
+            </fieldset>
+
+            <label for="comentario">Sugestões ou comentários</label>
+            <textarea id="comentario" name="comentario" rows="5"></textarea>
+
+            <button type="submit">Enviar opinião</button>
+        </form>
+
+        <p id="obrigado" role="status" hidden>Obrigado pela sua opinião! Ela ajuda a melhorar o CineTalk.</p>
+    </main>
+
+    <script src="formulario.js"></script>
+</body>
+
+</html>
