@@ -1,10 +1,9 @@
 .header {
-  min-height: 52px;
-  height: auto;
+  min-height: 88px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 8px clamp(16px, 3vw, 46px);
+  gap: 0;
+  padding: 0 clamp(20px, 3.4vw, 46px);
   background: #fff;
   color: #111;
 }
@@ -12,20 +11,19 @@
 .logo {
   flex: 0 0 auto;
   color: inherit;
-  font-size: 24px;
+  font-size: 38px;
   line-height: 1;
   font-weight: 900;
-  letter-spacing: -1.5px;
+  letter-spacing: -2.8px;
   text-decoration: none;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 24px);
-  margin-left: auto;
-  font-size: 14px;
+  gap: 29px;
+  margin-left: 35px;
+  font-size: 22px;
   font-weight: 800;
 }
 
@@ -40,53 +38,18 @@
   color: #f0ad00;
 }
 
-.header-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: clamp(8px, 3vw, 34px);
+.busca {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  color: #111;
 }
 
-.search-input {
-  width: clamp(110px, 14vw, 180px);
-  height: 28px;
-  padding: 5px 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font: inherit;
-  font-size: 11px;
-}
-
-.search-button {
+.busca svg {
   width: 30px;
   height: 30px;
-  position: relative;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.search-button::before {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  left: 5px;
-  top: 4px;
-  border: 2px solid #111;
-  border-radius: 50%;
-}
-
-.search-button::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 2px;
-  left: 18px;
-  top: 20px;
-  background: #111;
-  transform: rotate(48deg);
-  border-radius: 2px;
 }
 
 @media (max-width: 700px) {
@@ -94,7 +57,12 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 16px;
+    min-height: 72px;
+    padding: 12px 20px;
+  }
+
+  .logo {
+    font-size: 30px;
   }
 
   .main-nav {
@@ -102,20 +70,18 @@
     width: 100%;
     justify-content: space-between;
     margin: 0;
+    gap: 14px;
+    font-size: 15px;
   }
 
-  .header-search {
+  .busca {
     margin-left: auto;
   }
 }
 
 @media (max-width: 380px) {
-  .header-search {
-    flex: 1 1 100%;
-    margin-left: 0;
-  }
-
-  .search-input {
-    width: 100%;
+  .main-nav {
+    gap: 10px;
+    font-size: 14px;
   }
 }
