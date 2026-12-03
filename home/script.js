@@ -27,13 +27,14 @@ const filmes = [
 ];
 
 const $ = id => document.getElementById(id);
-let atual = 0;
+var atual = 0;
 
 const card = (f) => `<a class="card" href="${f.pagina}">
   <div class="poster" style="--cor:url('${f.img}')"></div><small>${f.titulo} • ${f.ano}</small></a>`;
   
-function renderHero() {
+function render() {
     const f = filmes[atual];
+
     $("hero").style.setProperty("--bg", `url('${f.img}')`);
     $("poster").style.setProperty("--cor", `url('${f.img}')`);
     $("poster").href = f.pagina;
@@ -44,10 +45,11 @@ function renderHero() {
     $("nota").innerHTML = `${estrelas(f.nota)}<span>${f.nota}</span>`;
 }
 
+// Esse calculo é feito para deixar os filmes em formato circular
 function proximo() {
     atual = (atual + 1) % filmes.length;
-    renderHero();
+    render();
 }
 
 $("lista").innerHTML = filmes.map(card).join("");
-renderHero();
+render();

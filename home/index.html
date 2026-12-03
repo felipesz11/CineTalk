@@ -10,7 +10,7 @@
 
 <body>
     <header class="nav">
-        <a class="logo" href="#" onclick="mostrarHome()">CineTalk</a>
+        <a class="logo" href="#">CineTalk</a>
         <nav>
             <a href="../sugestoes/index.html">Lists</a>
             <a href="../lancamento/lançamento.html">Films</a>
@@ -23,6 +23,7 @@
 
     <main id="home">
         <section class="hero" id="hero">
+            <!-- Escrita pelo JS -->
             <a class="poster" id="poster" href="#"></a>
             <div class="info">
                 <h1><a id="titulo" href="#"></a></h1>
@@ -30,6 +31,8 @@
                 <p id="sinopse"></p>
             </div>
             <div class="nota" id="nota"></div>
+
+            <!-- A seta está em formato unicode-->
             <button class="seta" onclick="proximo()" aria-label="Próximo">&rarr;</button>
         </section>
 
@@ -39,6 +42,7 @@
         </section>
 
         <h2 class="secao">Filmes mais bem avaliados!</h2>
+        
         <div class="lista" id="lista"></div>
     </main>
 
