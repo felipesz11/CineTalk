@@ -11,27 +11,19 @@
 <body>
 
 
-    <header class="barra-navegacao">
-
-        <div class="logo">CineTalk</div>
-
+    <header class="nav">
+        <a class="logo" href="#">CineTalk</a>
         <nav>
-            <a href="#">Início</a>
-            <a href="#">Filmes</a>
-            <a href="#">Suggests</a>
-            <a href="#" class="ativo">Ranking</a>
+            <a href="../sugestoes/index.html">Suggests</a>
+            <a href="../lancamento/lançamento.html">Films</a>
+            <a href="../ranking/ranking.html" class="ativo">Ranking</a>
         </nav>
-
-        <div class="pesquisa">
-            <input type="text" id="busca" placeholder="Buscar filme...">
-
-
-
-            <button type="button" aria-label="Pesquisar">
-                <span class="icone-pesquisa"></span>
-            </button>
-        </div>
-
+        <a class="busca" href="../lancamento/lançamento.html" aria-label="Pesquisar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5">
+                <circle cx="10" cy="10" r="7" />
+                <path d="M15 15l7 7" />
+            </svg>
+        </a>
     </header>
 
     <main class="conteudo-ranking">
