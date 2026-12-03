@@ -47,10 +47,51 @@ botaoEsquerda.addEventListener('click', () => trocarListas('esquerda'));
 // Girar as ft
 setInterval(trocarRecomendacoesAutomatico, 12000);
 
-// Redireciona apenas o card Top 5 para a página de ranking
-const cardTop5 = document.querySelector('.listas .top5');
-if (cardTop5) {
-    cardTop5.addEventListener('click', () => {
-        window.location.href = '../ranking/ranking.html';
-    });
+// Filmes recomendados
+
+const Botaoshawshank = document.querySelector('#poster-1');
+const Botaotgfather = document.querySelector('#poster-2');
+const Botaoangryman = document.querySelector('#poster-5');
+const Botaobatman = document.querySelector('#poster-3');
+const Botaotgfather2 = document.querySelector('#poster-4');
+
+Botaoshawshank.addEventListener('click', () => {
+    window.location.href = '/trailers/trailer-um-sonho-de-liberdade.html';
 }
+)
+Botaotgfather.addEventListener('click', () => {
+    window.location.href = '/trailers/trailer-o-poderoso-chefao.html';
+}
+)
+Botaoangryman.addEventListener('click', () => {
+    window.location.href = '/trailers/trailer-12-homens-e-uma-sentenca.html';
+}
+)
+Botaobatman.addEventListener('click', () => {
+    window.location.href = '/trailers/trailer-batman-cavaleiro-das-trevas.html';
+}
+)
+Botaotgfather2.addEventListener('click', () => {
+    window.location.href = '/trailers/trailer-o-poderoso-chefao-parte-ii.html';
+}
+)
+
+
+// Os filtro pra redirecionar
+const rotasCards = {
+    top5: '../ranking/ranking.html',
+    romance: '../lancamento/lançamento.html?genero=romance',
+    aventura: '../lancamento/lançamento.html?genero=aventura',
+    acao: '../lancamento/lançamento.html?genero=acao',
+    terror: '../lancamento/laçcamento.html?genero=terror',
+    anime: '../lancamento/lançamento.html?genero=anime'
+};
+
+cardsListas.forEach(card => {
+    const classe = Object.keys(rotasCards).find(c => card.classList.contains(c));
+    if (classe) {
+        card.addEventListener('click', () => {
+            window.location.href = rotasCards[classe];
+        });
+    }
+});
