@@ -11,10 +11,3 @@ busca.addEventListener("input", function() {
         filme.style.display = nome.includes(texto) ? "block" : "none";
     });
 });
-let cartoes = document.querySelectorAll(".cartao-filme");
-
-cartoes.forEach(function(cartao) {
-    cartao.addEventListener("click", function() {
-        cartao.classList.toggle("favorito");
-    });
-});
