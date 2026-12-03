@@ -50,10 +50,11 @@ function criarCard(filme, mostrarDetalhes) {
     titulo.textContent = filme.titulo;
 
     const info = document.createElement("small");
-    info.textContent = mostrarDetalhes
-        ? `${filme.ano} · ★ ${filme.nota.toFixed(1)}`
-        : String(filme.ano);
-
+    if (mostrarDetalhes) {
+        info.textContent = `${filme.ano} • ★ ${filme.nota.toFixed(1)}`;
+    } else {
+        info.textContent = String(filme.ano);
+    }
     card.append(img, titulo, info);
     return card;
 }
