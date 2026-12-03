@@ -295,3 +295,24 @@ a {
         transform: none
     }
 }
+
+.feedback {
+    text-align: center;
+    padding: 32px 4% 60px;
+    border-top: 1px solid #3a4550;
+    margin: 0 4%
+}
+
+.feedback h2 {
+    font-size: 22px;
+    margin-bottom: 8px
+}
+
+.feedback p {
+    color: #8a96a3;
+    margin-bottom: 20px
+}
+
+.feedback .botao:hover {
+    background: #ffc107
+}
